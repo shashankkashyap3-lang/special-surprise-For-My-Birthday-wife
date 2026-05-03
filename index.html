@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>15 Months: The Eternal Journey ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:italic,wght@400;700&family=Montserrat:wght@300;600;900&display=swap');
+
+        :root {
+            --primary: #ff3366;
+            --secondary: #ff80ab;
+            --accent: #ffd700; /* Golden for Anniversary */
+            --bg: #05000a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animated Universe Background */
+        .universe {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0033 0%, #05000a 100%);
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle var(--d) infinite ease-in-out;
+        }
+
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+
+        /* Anniversary Progress Bar */
+        .progress-container {
+            position: fixed;
+            left: 0; top: 0; width: 8px; height: 100%;
+            background: rgba(255,255,255,0.05);
+            z-index: 1000;
+        }
+        .progress-bar {
+            width: 100%; height: 0%;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Floating Hearts Container */
+        #hearts-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+
+        /* Section Styling */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(100px) scale(0.9);
+            transition: all 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        section.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* Typography */
+        .title-gold {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .chapter-tag {
+            background: var(--primary);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 40px 5px 40px 5px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), transparent, var(--accent));
+            z-index: -1;
+            border-radius: 42px 7px 42px 7px;
+            opacity: 0.3;
+        }
+
+        .msg-text {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #efefef;
+            font-style: italic;
+        }
+
+        /* Anniversary Numbers */
+        .big-num {
+            font-size: 8rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        /* Final Section */
+        .finale {
+            background: radial-gradient(circle, rgba(255,51,102,0.15) 0%, transparent 70%);
+            border-top: 2px solid var(--accent);
+        }
+
+        .heart-beat {
+            font-size: 6rem;
+            animation: heartBeat 1.2s infinite;
+            filter: drop-shadow(0 0 20px var(--primary));
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            animation: updown 2s infinite;
+        }
+        @keyframes updown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="universe" id="stars"></div>
+    <div id="hearts-layer"></div>
+    <div class="progress-container"><div class="progress-bar" id="p-bar"></div></div>
+    
+    <div class="hint" id="scroll-hint">Dhire-dhire niche jaiye... hamara safar shuru ho raha hai ❤️</div>
+
+    <div class="container">
+        
+        <!-- INTRO -->
+        <section class="visible">
+            <div class="big-num">15</div>
+            <h1 class="title-gold">Months of Magic</h1>
+            <p style="letter-spacing: 5px; color: var(--secondary); font-weight: bold;">3 FEB 2025 • 3 MAY 2026</p>
+        </section>
+
+        <!-- CHAPTER 1: THE FIRST SIGHT -->
+        <section>
+            <span class="chapter-tag">Chapter I: The Corridor</span>
+            <div class="glass-card">
+                <h2 class="title-gold" style="font-size: 2.2rem;">Wo Pehli Nazar ✨</h2>
+                <p class="msg-text">
+                    Meri Radha, aapko yaad hai corridor wala din? <br><br>
+                    Maine jab pehli baar aapko corridor mein dekha tha, waqt jaise ruk gaya tha. Aap itni pyaari lag rahi thi ki mere dimaag ka sara 'Logic' fail ho gaya tha. <br><br>
+                    Usi pal mujhe ehsaas ho gaya tha ki aap hi wo ho jiska mujhe hamesha se intezaar tha. Aapka mujhe accept karna meri zindagi ki sabse badi 'Success' thi. 🧿
+                </p>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2: THE PROTECTOR -->
+        <section>
+            <span class="chapter-tag">Chapter II: My Shakti</span>
+            <div class="glass-card">
+                <h2 class="title-gold" style="font-size: 2.2rem;">Meri Parvati ❤️</h2>
+                <p class="msg-text">
+                    Log kehte hain pyar kamzor karta hai, par aapne mujhe duniya ka sabse taqatwar insaan bana diya. <br><br>
+                    Aap meri "Shakti" hain, meri Parvati hain. Jab bhi main pareshan hota hoon, aapka ek message mere saare stress ko delete kar deta hai. <br><br>
+                    Aapne mujhe tab sambhala jab main khud ko bhi nahi samajh pa raha tha. Aapka hona hi meri sabse badi kismat hai, Gudiya.
+                </p>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3: THE INNOCENCE -->
+        <section>
+            <span class="chapter-tag">Chapter III: The Princess</span>
+            <div class="glass-card">
+                <h2 class="title-gold" style="font-size: 2.2rem;">Nanhi Princess 🧸</h2>
+                <p class="msg-text">
+                    Aapke wo chote-chote nakhre, wo zid karna aur phir meri baat maan kar muskura dena... ye duniya ka sabse sundar scene hai mere liye. <br><br>
+                    Main wada karta hoon ki main aapko hamesha aise hi "Nanhi Princess" ki tarah palkon par bitha kar rakhunga. <br><br>
+                    Aapki hifazat karna mera farz nahi, mera imaan hai. Aap par aanch aane se pehle mujhse guzarna hoga. 🛡️
+                </p>
+            </div>
+        </section>
+
+        <!-- CHAPTER 4: THE SOULMATE -->
+        <section>
+            <span class="chapter-tag">Chapter IV: Beyond Time</span>
+            <div class="glass-card">
+                <h2 class="title-gold" style="font-size: 2.2rem;">Meri Radha ❤️</h2>
+                <p class="msg-text">
+                    10 mahine, 12 mahine aur ab 15 mahine... waqt beet-ta ja raha hai par hamari 'Aatma' ek dusre mein ghul rahi hai. <br><br>
+                    Jaise Radha ke bina Kanha adhura hai, waise hi aapke bina ye shashank ek khali folder ki tarah hai jisme koi data nahi. <br><br>
+                    Hamara rishta jismon ka nahi, ruhon ka hai. Aur ye rishta is janam ke baad bhi infinite rahega. ♾️
+                </p>
+            </div>
+        </section>
+
+        <!-- CHAPTER 5: THE DEVOTION -->
+        <section>
+            <span class="chapter-tag">Chapter V: The Confession</span>
+            <div class="glass-card">
+                <h2 class="title-gold" style="font-size: 2.2rem;">Meri Biwi jii 💍</h2>
+                <p class="msg-text">
+                    Coding karte waqt meri har line mein aapka naam chhupa hota hai. Mera dimaag binary mein sochta hai par mera dil sirf "Aap" mein dhadakta hai. <br><br>
+                    Maine aapko sirf chaha nahi hai, maine aapko "Pooja" hai. Aap meri zindagi ka wo mandir hain jahan mujhe har roz sukoon milta hai. <br><br>
+                    Aap mere har code ka 'Final Output' hain... ekdam perfect, ekdam beautiful. ❤️
+                </p>
+            </div>
+        </section>
+
+        <!-- THE ANNIVERSARY FINALE -->
+        <section class="finale">
+            <div class="heart-beat">❤️</div>
+            <h1 class="title-gold">Happy 15 Months!</h1>
+            <div class="glass-card">
+                <p class="msg-text" style="font-weight: bold; color: var(--accent);">
+                    450+ Din • 10,000+ Yaadein • 1 Hi Jaan <br><br>
+                    Aapka aur mera sath ek aisa loop hai jo kabhi break nahi hoga. Aaj humne 15 mahine pure kiye hain, aur ye toh bas ek shuruat hai. <br><br>
+                    I Love You Infinite, Meri Jaan! 🥂💍✨
+                </p>
+            </div>
+        </section>
+
+        <!-- THE BIRTHDAY PREVIEW -->
+        <section style="background: linear-gradient(transparent, rgba(255,215,0,0.1)); border-radius: 50px;">
+            <div style="font-size: 5rem;">🎂</div>
+            <h1 class="title-gold" style="font-size: 3rem;">10th May is Loading...</h1>
+            <p style="font-size: 1.5rem; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 5px;">
+                Advance Happy Birthday <br> My Queen 👑
+            </p>
+            <div class="glass-card" style="margin-top: 40px;">
+                <p class="msg-text">
+                    Abhi toh party shuru hui hai... birthday tak aise hi surprises aate rahenge. Aap taiyar rehna! 😉🎁
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Stars Generation
+        const stars = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--d', Math.random() * 3 + 2 + 's');
+            stars.appendChild(star);
+        }
+
+        // Scroll Logic
+        window.onscroll = () => {
+            // Progress Bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("p-bar").style.height = scrolled + "%";
+
+            // Scroll Hint Hide
+            if(scrolled > 5) document.getElementById('scroll-hint').style.opacity = '0';
+
+            // Reveal Sections
+            document.querySelectorAll('section').forEach(sec => {
+                const top = window.scrollY;
+                const offset = sec.offsetTop - 500;
+                if (top >= offset) {
+                    sec.classList.add('visible');
+                    // Add haptic feedback
+                    if(navigator.vibrate) navigator.vibrate(5);
+                }
+            });
+
+            // Random Heart Spawner
+            if(Math.random() > 0.9) spawnHeart();
+        };
+
+        function spawnHeart() {
+            const container = document.getElementById('hearts-layer');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = '0.4';
+            heart.style.transition = 'all 4s linear';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
